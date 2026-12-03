@@ -34,7 +34,7 @@ const AddPersonForm = (props) => {
 const NumbersSection = (props) => {
   return(<div>
               <h2>Numbers: </h2>
-              <ul>{props.personToShow.map(person => <li key = {person.name}>{person.name} - {person.number}</li>)}</ul>
+              <ul>{props.personToShow.map(person => <li key = {person.name}>{person.name} - {person.number} <button onClick ={() => {props.removePerson(person.id)}}>Delete</button></li>)}</ul>
           </div>)
 }
 
@@ -76,6 +76,14 @@ const App = () => {
     }
   }
 
+  const removePerson = (id) => {
+    personService
+      .remove(id)
+      .then(removedPerson => {
+        console.log('Removed', removedPerson.name)
+        setPersons(persons.filter(person => person.id != id))})
+  }
+
   const personToShow = persons.filter(person => person.name.toLowerCase().includes(filter.toLowerCase()))
 
   const handleNameChange = (event) => {
@@ -100,7 +108,7 @@ const App = () => {
       <Filter filter = {filter} handleSearch = {handleSearch}/>
       <br/>
       <AddPersonForm addPerson = {addPerson} newName = {newName} handleNameChange = {handleNameChange} newNumber = {newNumber} handleNumberChange = {handleNumberChange}/>
-      <NumbersSection personToShow = {personToShow}/>
+      <NumbersSection personToShow = {personToShow} removePerson = {removePerson}/>
     </div>
   )
 }

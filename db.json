@@ -24,11 +24,6 @@
       "name": "Sulivan",
       "number": "7897",
       "id": "AX3kT_P0FHE"
-    },
-    {
-      "name": "Dave",
-      "number": "07897432741",
-      "id": "Gmuh7B-Ne0w"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
