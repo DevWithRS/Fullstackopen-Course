@@ -57,8 +57,20 @@ const App = () => {
 
   const addPerson = (event) => {
     event.preventDefault()
-    if (persons.some(person => person.name === newName)) {
-      alert(`${newName} is already added to the phonebook!`)
+    if (persons.some(person => person.name.toLowerCase() === newName.toLowerCase())) {
+      if (window.confirm(`${newName} is already added to the phonebook, replace the old number with a new one?`)){
+        const existing = persons.find(person => person.name.toLowerCase() == newName.toLowerCase())
+        const updatedPerson = {
+          id: existing.id,
+          name: newName,
+          number: newNumber,
+        }
+        personService
+          .update(existing.id, updatedPerson)
+          .then(returnedPerson => {
+            setPersons(persons.map(person => person.id === existing.id ? updatedPerson : person ))
+          })
+      }
       return
     }
     else {
@@ -99,8 +111,6 @@ const App = () => {
   const handleSearch = (event) => {
     setFilter(event.target.value)
   } 
-
-
 
   return (
     <div>
